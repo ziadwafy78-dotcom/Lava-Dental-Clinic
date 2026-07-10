@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>مركز لافا لطب الأسنان | د. أحمد عماد وافي</title>
+    <title>مركز لافا لطب الأسنان</title>
     <!-- استيراد الخطوط -->
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Poppins:wght@400;700&display=swap" rel="stylesheet">
     
@@ -144,7 +144,7 @@
         input:checked + .slider { background-color: #cca43b; }
         input:checked + .slider:before { transform: translateX(24px); }
 
-        /* ─── 3. البانر الرئيسي بدون صور (Hero) ─── */
+        /* ─── 3. البانر الرئيسي ─── */
         .hero {
             min-height: calc(85vh - 90px);
             position: relative;
@@ -194,13 +194,15 @@
             max-width: 650px;
         }
 
-        /* أزرار صفحات الدكاترة والموقع */
+        /* أزرار المشتركة */
         .buttons-group {
             display: flex;
             gap: 15px;
             justify-content: center;
             align-items: center;
             flex-wrap: wrap;
+            margin: 25px auto 0 auto;
+            max-width: 500px;
         }
 
         .btn-primary {
@@ -222,7 +224,6 @@
             opacity: 0.9;
         }
 
-        /* زرار العودة للصفحة الرئيسية الجديد */
         .btn-secondary {
             display: inline-block;
             padding: 14px 35px;
@@ -291,27 +292,39 @@
             font-size: 0.95rem;
         }
 
-        /* ─── 5. كادرات صفحات الدكاترة ─── */
+        /* ─── 5. تعديل وضوح ومكان الصورة (1000px) ─── */
         .doctor-profile-page {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
             padding: 60px 8%;
             text-align: center;
+            position: relative; 
+            overflow: hidden;
         }
 
-        .doctor-image-container {
-            width: 260px;
-            height: 260px;
-            border-radius: 50%;
-            overflow: hidden; 
-            border: 5px solid var(--primary-color);
-            margin: 0 auto 25px auto;
-            box-shadow: var(--shadow-hover);
-            background-color: transparent;
-        }
-
-        .doctor-image {
+        .doctor-info-content {
+            max-width: 800px;
             width: 100%;
-            height: 100%;
-            object-fit: contain; 
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 5;
+        }
+
+        /* التحديث: تعديل left لتقديم الصورة وزيادة opacity لتقلها */
+        .doctor-mini-left-image {
+            position: absolute;
+            top: -50px; 
+            left: -4%;  /* تحريك الصورة للداخل حبة صغيرين */
+            width: 1000px;
+            height: 1000px;
+            object-fit: contain;
+            opacity: 0.98; /* زيادة التقل والوضوح */
+            pointer-events: none;
+            transition: transform 0.3s;
         }
 
         .doctor-name-title {
@@ -319,13 +332,15 @@
             font-weight: 700;
             color: var(--text-color);
             margin-bottom: 10px;
+            text-shadow: 0 2px 20px var(--bg-main), 0 0 10px var(--bg-main); /* تعزيز الـ shadow لضمان وضوح النص 100% فوق الصورة المحدثة */
         }
 
         .doctor-specialty {
-            font-size: 1.5rem;
+            font-size: 1.4rem;
             color: var(--primary-color);
             font-weight: 600;
-            margin-bottom: 25px;
+            margin-bottom: 35px;
+            text-shadow: 0 2px 10px var(--bg-main);
         }
 
         /* ─── 6. صفحة التواصل والحجز ─── */
@@ -355,16 +370,48 @@
             color: var(--text-muted);
         }
 
-        /* ريسبونسيف الموبايل */
+        /* ريسبونسيف الشاشات والموبايل لضمان الـ Responsiveness الكامل */
+        @media (max-width: 1600px) {
+            .doctor-mini-left-image {
+                width: 850px;
+                height: 850px;
+                left: -2%;
+            }
+        }
+        
+        @media (max-width: 1200px) {
+            .doctor-mini-left-image {
+                width: 650px;
+                height: 650px;
+                left: 0;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .doctor-mini-left-image {
+                width: 480px;
+                height: 480px;
+                opacity: 0.85;
+            }
+        }
+
         @media (max-width: 768px) {
             header { padding: 15px 5%; }
             nav a:not(.btn-call) { display: none; } 
             .slogan-en { font-size: 2.3rem; }
             .main-title { font-size: 1.9rem; }
             .doctor-name-title { font-size: 2.2rem; }
-            .doctor-image-container { width: 220px; height: 220px; }
             .buttons-group { flex-direction: column; width: 100%; }
             .btn-primary, .btn-secondary { width: 100%; text-align: center; }
+            
+            /* على الموبايل ترجع سنتر فوق التكست بشكل شيك ومظبوط وبكامل تقلها */
+            .doctor-mini-left-image {
+                position: static;
+                margin: 0 auto 20px auto;
+                width: 300px;
+                height: 300px;
+                opacity: 1;
+            }
         }
     </style>
 </head>
@@ -407,17 +454,14 @@
         <section id="servicesSection" class="services-section">
             <h3>خدماتنا المتميزة</h3>
             <div class="services-grid">
-                <!-- بطاقة الزراعة والتركيبات -->
                 <div class="service-card" onclick="navigateToPage('implantPage')">
                     <h4>الزراعة والتركيبات</h4>
                     <p>اضغط هنا لاستكشاف التفاصيل والطبيب المختص</p>
                 </div>
-                <!-- بطاقة التقويم -->
                 <div class="service-card" onclick="navigateToPage('orthoPage')">
                     <h4>تقويم الأسنان</h4>
                     <p>اضغط هنا لاستكشاف التفاصيل والطبيب المختص</p>
                 </div>
-                <!-- بطاقة الفم والأسنان -->
                 <div class="service-card" onclick="navigateToPage('pedioPage')">
                     <h4>أخصائي الفم والأسنان</h4>
                     <p>اضغط هنا لاستكشاف التفاصيل والطبيب المختص</p>
@@ -426,47 +470,47 @@
         </section>
     </div>
 
-    <!-- [2] صفحة د. أحمد عماد وافي (الزراعة والتركيبات) -->
+    <!-- [2] صفحة د. أحمد عماد وافي -->
     <div id="implantPage" class="page">
         <section class="doctor-profile-page">
-            <div class="doctor-image-container">
-                <img src="احمد-removebg-preview.png" alt="د. أحمد عماد وافي" class="doctor-image">
-            </div>
-            <h2 class="doctor-name-title">دكتور أحمد عماد وافي</h2>
-            <p class="doctor-specialty">أخصائي زراعة وتركيبات الأسنان</p>
-            <div class="buttons-group">
-                <button onclick="navigateToPage('contactPage')" class="btn-primary">حجز موعد الآن</button>
-                <button onclick="navigateToPage('homePage')" class="btn-secondary">العودة للصفحة الرئيسية</button>
+            <img src="احمد-removebg-preview.png" alt="د. أحمد عماد وافي" class="doctor-mini-left-image">
+            <div class="doctor-info-content">
+                <h2 class="doctor-name-title">دكتور أحمد عماد وافي</h2>
+                <p class="doctor-specialty">أخصائي زراعة وتركيبات الأسنان</p>
+                <div class="buttons-group">
+                    <button onclick="navigateToPage('contactPage')" class="btn-primary">حجز موعد الآن</button>
+                    <button onclick="navigateToPage('homePage')" class="btn-secondary">العودة للصفحة الرئيسية</button>
+                </div>
             </div>
         </section>
     </div>
 
-    <!-- [3] صفحة د. عبد الرحمن (التقويم) -->
+    <!-- [3] صفحة د. عبد الرحمن -->
     <div id="orthoPage" class="page">
         <section class="doctor-profile-page">
-            <div class="doctor-image-container">
-                <img src="عبد_الرحمن-removebg-preview.png" alt="د. عبد الرحمن عبد الرؤوف" class="doctor-image">
-            </div>
-            <h2 class="doctor-name-title">دكتور عبد الرحمن عبد الرؤوف</h2>
-            <p class="doctor-specialty">أخصائي تقويم الأسنان</p>
-            <div class="buttons-group">
-                <button onclick="navigateToPage('contactPage')" class="btn-primary">حجز موعد الآن</button>
-                <button onclick="navigateToPage('homePage')" class="btn-secondary">العودة للصفحة الرئيسية</button>
+            <img src="عبد_الرحمن-removebg-preview.png" alt="د. عبد الرحمن عبد الرؤوف" class="doctor-mini-left-image">
+            <div class="doctor-info-content">
+                <h2 class="doctor-name-title">دكتور عبد الرحمن عبد الرؤوف</h2>
+                <p class="doctor-specialty">أخصائي تقويم الأسنان</p>
+                <div class="buttons-group">
+                    <button onclick="navigateToPage('contactPage')" class="btn-primary">حجز موعد الآن</button>
+                    <button onclick="navigateToPage('homePage')" class="btn-secondary">العودة للصفحة الرئيسية</button>
+                </div>
             </div>
         </section>
     </div>
 
-    <!-- [4] صفحة د. رباب (أخصائي الفم والأسنان) -->
+    <!-- [4] صفحة د. رباب -->
     <div id="pedioPage" class="page">
         <section class="doctor-profile-page">
-            <div class="doctor-image-container">
-                <img src="رباب.png" alt="د. رباب المدرك" class="doctor-image">
-            </div>
-            <h2 class="doctor-name-title">دكتور رباب المدرك</h2>
-            <p class="doctor-specialty">أخصائي الفم والأسنان</p>
-            <div class="buttons-group">
-                <button onclick="navigateToPage('contactPage')" class="btn-primary">حجز موعد الآن</button>
-                <button onclick="navigateToPage('homePage')" class="btn-secondary">العودة للصفحة الرئيسية</button>
+            <img src="رباب.png" alt="د. رباب المدرك" class="doctor-mini-left-image">
+            <div class="doctor-info-content">
+                <h2 class="doctor-name-title">دكتور رباب المدرك</h2>
+                <p class="doctor-specialty">أخصائي الفم والأسنان</p>
+                <div class="buttons-group">
+                    <button onclick="navigateToPage('contactPage')" class="btn-primary">حجز موعد الآن</button>
+                    <button onclick="navigateToPage('homePage')" class="btn-secondary">العودة للصفحة الرئيسية</button>
+                </div>
             </div>
         </section>
     </div>
@@ -497,7 +541,7 @@
         <p>&copy; 2026 مركز لافا لطب الأسنان. جميع الحقوق محفوظة.</p>
     </footer>
 
-    <!-- نظام الجافاسكريبت والتحكم الكامل -->
+    <!-- نظام الجافاسكريبت -->
     <script>
         function navigateToPage(pageId) {
             const pages = document.querySelectorAll('.page');
@@ -510,7 +554,6 @@
             document.getElementById('servicesSection').scrollIntoView({ behavior: 'smooth' });
         }
 
-        // تحويل ثيم الإضاءة (Dark / Light Mode)
         const toggleSwitch = document.querySelector('.theme-switch input[type="checkbox"]');
         const currentTheme = localStorage.getItem('theme');
 
