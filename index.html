@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مركز لافا لطب الأسنان | د. أحمد عماد وافي</title>
+    <!-- استيراد الخطوط -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ─── 1. الإعدادات الأساسية ─── */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', 'Poppins', sans-serif;
+        }
+
+        /* ─── 2. الألوان والوضع الذكي (نهاري / ليلي) ─── */
+        :root {
+            --primary-color: #e59a3c;   
+            --bg-main: #ffffff;         
+            --bg-header: rgba(255, 255, 255, 0.95);
+            --bg-services: #f9f9f9;     
+            --bg-card: #ffffff;         
+            --text-color: #333333;      
+            --text-muted: #666666;      
+            --border-color: rgba(0,0,0,0.05);
+            --shadow: 0 5px 20px rgba(0,0,0,0.03);
+            --shadow-hover: 0 10px 30px rgba(0,0,0,0.08);
+            --hero-overlay: linear-gradient(to bottom, rgba(255,255,255,0.95), rgba(255,255,255,0.8));
+            --btn-nav-text: #ffffff;
+            --btn-secondary-bg: #eeeeee;
+            --btn-secondary-text: #333333;
+        }
+
+        body.dark-mode {
+            --primary-color: #cca43b;   
+            --bg-main: #0d1117;         
+            --bg-header: rgba(13, 17, 23, 0.95);
+            --bg-services: #0d1117;
+            --bg-card: #161b22;
+            --text-color: #ffffff;
+            --text-muted: #8b949e;
+            --border-color: #21262d;
+            --shadow: transparent;
+            --shadow-hover: 0 10px 30px rgba(0,0,0,0.5);
+            --hero-overlay: linear-gradient(to bottom, rgba(13,17,23,0.9), #0d1117);
+            --btn-nav-text: #0d1117;
+            --btn-secondary-bg: #21262d;
+            --btn-secondary-text: #ffffff;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-color);
+            scroll-behavior: smooth;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        /* نظام تدوير الصفحات */
+        .page { display: none; padding-top: 90px; }
+        .page.active { display: block; }
+
+        /* النافبار */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 8%;
+            background-color: var(--bg-header);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: var(--shadow);
+            transition: 0.3s;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .brand-lava { color: var(--text-color); letter-spacing: 2px; }
+        .brand-sub { color: var(--primary-color); font-size: 16px; font-weight: 400; }
+
+        nav { display: flex; align-items: center; }
+        nav a {
+            color: var(--text-color);
+            text-decoration: none;
+            margin-right: 20px;
+            font-weight: 600;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+        nav a:hover { color: var(--primary-color); }
+
+        .btn-call {
+            background-color: var(--primary-color);
+            color: var(--btn-nav-text) !important;
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+
+        /* سويتش الـ Dark Mode */
+        .theme-switch-wrapper {
+            display: flex;
+            align-items: center;
+            margin-right: 20px;
+        }
+        .theme-switch {
+            display: inline-block;
+            height: 26px;
+            position: relative;
+            width: 50px;
+        }
+        .theme-switch input { display:none; }
+        .slider {
+            background-color: #ccc;
+            bottom: 0;
+            cursor: pointer;
+            left: 0;
+            position: absolute;
+            right: 0;
+            top: 0;
+            transition: .4s;
+            border-radius: 34px;
+        }
+        .slider:before {
+            background-color: white;
+            bottom: 4px;
+            content: "";
+            height: 18px;
+            left: 4px;
+            position: absolute;
+            transition: .4s;
+            width: 18px;
+            border-radius: 50%;
+        }
+        input:checked + .slider { background-color: #cca43b; }
+        input:checked + .slider:before { transform: translateX(24px); }
+
+        /* ─── 3. البانر الرئيسي بدون صور (Hero) ─── */
+        .hero {
+            min-height: calc(85vh - 90px);
+            position: relative;
+            background: var(--hero-overlay), url('https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&q=80&w=1920') no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 60px 8%;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .slogan-en {
+            font-family: 'Poppins', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1.1;
+            color: var(--text-color);
+            margin-bottom: 20px;
+        }
+
+        .main-title {
+            font-size: 2.8rem;
+            color: var(--text-color);
+            margin-bottom: 15px;
+        }
+
+        .doctor-name {
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+
+        .sub-title {
+            font-size: 1.3rem;
+            color: var(--text-muted);
+            margin-bottom: 35px;
+            line-height: 1.6;
+            max-width: 650px;
+        }
+
+        /* أزرار صفحات الدكاترة والموقع */
+        .buttons-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            padding: 14px 35px;
+            background-color: var(--primary-color);
+            color: var(--btn-nav-text);
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(229, 154, 60, 0.3);
+            transition: 0.3s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            opacity: 0.9;
+        }
+
+        /* زرار العودة للصفحة الرئيسية الجديد */
+        .btn-secondary {
+            display: inline-block;
+            padding: 14px 35px;
+            background-color: var(--btn-secondary-bg);
+            color: var(--btn-secondary-text);
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: 0.3s;
+            cursor: pointer;
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            background-color: var(--primary-color);
+            color: var(--btn-nav-text);
+            border-color: var(--primary-color);
+        }
+
+        /* ─── 4. قسم الخدمات ─── */
+        .services-section {
+            padding: 80px 8%;
+            background-color: var(--bg-services);
+            text-align: center;
+        }
+
+        .services-section h3 {
+            font-size: 2.2rem;
+            margin-bottom: 40px;
+            color: var(--text-color);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background-color: var(--bg-card);
+            padding: 35px 25px;
+            border-radius: 15px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-color);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .service-card h4 {
+            font-size: 1.4rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* ─── 5. كادرات صفحات الدكاترة ─── */
+        .doctor-profile-page {
+            padding: 60px 8%;
+            text-align: center;
+        }
+
+        .doctor-image-container {
+            width: 260px;
+            height: 260px;
+            border-radius: 50%;
+            overflow: hidden; 
+            border: 5px solid var(--primary-color);
+            margin: 0 auto 25px auto;
+            box-shadow: var(--shadow-hover);
+            background-color: transparent;
+        }
+
+        .doctor-image {
+            width: 100%;
+            height: 100%;
+            object-fit: contain; 
+        }
+
+        .doctor-name-title {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--text-color);
+            margin-bottom: 10px;
+        }
+
+        .doctor-specialty {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+
+        /* ─── 6. صفحة التواصل والحجز ─── */
+        .contact-page { padding: 60px 8%; text-align: center; }
+        .contact-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 900px;
+            margin: 40px auto 0 auto;
+        }
+        .contact-card {
+            background-color: var(--bg-card);
+            padding: 40px;
+            border-radius: 15px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow);
+        }
+        .phone-number { display: block; color: var(--primary-color); text-decoration: none; font-weight: bold; font-size: 1.4rem; margin-top: 10px; }
+
+        /* ─── 7. الفوتر ─── */
+        footer {
+            background-color: var(--bg-card);
+            padding: 30px 8%;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+            color: var(--text-muted);
+        }
+
+        /* ريسبونسيف الموبايل */
+        @media (max-width: 768px) {
+            header { padding: 15px 5%; }
+            nav a:not(.btn-call) { display: none; } 
+            .slogan-en { font-size: 2.3rem; }
+            .main-title { font-size: 1.9rem; }
+            .doctor-name-title { font-size: 2.2rem; }
+            .doctor-image-container { width: 220px; height: 220px; }
+            .buttons-group { flex-direction: column; width: 100%; }
+            .btn-primary, .btn-secondary { width: 100%; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- النافبار -->
+    <header>
+        <div class="logo" onclick="navigateToPage('homePage')">
+            <span class="brand-lava">LAVA</span>
+            <span class="brand-sub">DENTAL</span>
+        </div>
+        <nav>
+            <div class="theme-switch-wrapper">
+                <span style="margin-left: 8px; font-weight: 600; font-size: 14px; color: var(--text-color);">الوضع الليلي:</span>
+                <label class="theme-switch" for="checkbox">
+                    <input type="checkbox" id="checkbox" />
+                    <div class="slider"></div>
+                </label>
+            </div>
+            <a onclick="navigateToPage('homePage')">الرئيسية</a>
+            <a onclick="navigateToPage('contactPage')" class="btn-call">اتصل الآن للحجز</a>
+        </nav>
+    </header>
+
+    <!-- [1] الصفحة الرئيسية -->
+    <div id="homePage" class="page active">
+        <section class="hero">
+            <div class="hero-content">
+                <p class="slogan-en">SMARTER DENTAL CARE.</p>
+                <h1 class="main-title">
+                    دكتور <span class="doctor-name">أحمد عماد وافي</span>
+                    <br>أخصائي زراعة وتركيبات الأسنان
+                </h1>
+                <p class="sub-title">عيادة لافا تضمن لك أفضل رعاية صحية لأسنانك بأحدث التقنيات العالمية وبأعلى مستويات الراحة الفاخرة.</p>
+                <button onclick="scrollToServices()" class="btn-primary">استكشف خدماتنا</button>
+            </div>
+        </section>
+
+        <!-- قسم الخدمات -->
+        <section id="servicesSection" class="services-section">
+            <h3>خدماتنا المتميزة</h3>
+            <div class="services-grid">
+                <!-- بطاقة الزراعة والتركيبات -->
+                <div class="service-card" onclick="navigateToPage('implantPage')">
+                    <h4>الزراعة والتركيبات</h4>
+                    <p>اضغط هنا لاستكشاف التفاصيل والطبيب المختص</p>
+                </div>
+                <!-- بطاقة التقويم -->
+                <div class="service-card" onclick="navigateToPage('orthoPage')">
+                    <h4>تقويم الأسنان</h4>
+                    <p>اضغط هنا لاستكشاف التفاصيل والطبيب المختص</p>
+                </div>
+                <!-- بطاقة الفم والأسنان -->
+                <div class="service-card" onclick="navigateToPage('pedioPage')">
+                    <h4>أخصائي الفم والأسنان</h4>
+                    <p>اضغط هنا لاستكشاف التفاصيل والطبيب المختص</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- [2] صفحة د. أحمد عماد وافي (الزراعة والتركيبات) -->
+    <div id="implantPage" class="page">
+        <section class="doctor-profile-page">
+            <div class="doctor-image-container">
+                <img src="احمد-removebg-preview.png" alt="د. أحمد عماد وافي" class="doctor-image">
+            </div>
+            <h2 class="doctor-name-title">دكتور أحمد عماد وافي</h2>
+            <p class="doctor-specialty">أخصائي زراعة وتركيبات الأسنان</p>
+            <div class="buttons-group">
+                <button onclick="navigateToPage('contactPage')" class="btn-primary">حجز موعد الآن</button>
+                <button onclick="navigateToPage('homePage')" class="btn-secondary">العودة للصفحة الرئيسية</button>
+            </div>
+        </section>
+    </div>
+
+    <!-- [3] صفحة د. عبد الرحمن (التقويم) -->
+    <div id="orthoPage" class="page">
+        <section class="doctor-profile-page">
+            <div class="doctor-image-container">
+                <img src="عبد_الرحمن-removebg-preview.png" alt="د. عبد الرحمن عبد الرؤوف" class="doctor-image">
+            </div>
+            <h2 class="doctor-name-title">دكتور عبد الرحمن عبد الرؤوف</h2>
+            <p class="doctor-specialty">أخصائي تقويم الأسنان</p>
+            <div class="buttons-group">
+                <button onclick="navigateToPage('contactPage')" class="btn-primary">حجز موعد الآن</button>
+                <button onclick="navigateToPage('homePage')" class="btn-secondary">العودة للصفحة الرئيسية</button>
+            </div>
+        </section>
+    </div>
+
+    <!-- [4] صفحة د. رباب (أخصائي الفم والأسنان) -->
+    <div id="pedioPage" class="page">
+        <section class="doctor-profile-page">
+            <div class="doctor-image-container">
+                <img src="رباب.png" alt="د. رباب المدرك" class="doctor-image">
+            </div>
+            <h2 class="doctor-name-title">دكتور رباب المدرك</h2>
+            <p class="doctor-specialty">أخصائي الفم والأسنان</p>
+            <div class="buttons-group">
+                <button onclick="navigateToPage('contactPage')" class="btn-primary">حجز موعد الآن</button>
+                <button onclick="navigateToPage('homePage')" class="btn-secondary">العودة للصفحة الرئيسية</button>
+            </div>
+        </section>
+    </div>
+
+    <!-- [5] صفحة التواصل والحجز -->
+    <div id="contactPage" class="page">
+        <section class="contact-page">
+            <h2>اتصل بنا الآن للحجز</h2>
+            <div class="contact-details">
+                <div class="contact-card">
+                    <h4>أرقام الحجز</h4>
+                    <a href="tel:01151721921" class="phone-number">01151721921</a>
+                    <a href="tel:01557537896" class="phone-number">01557537896</a>
+                </div>
+                <div class="contact-card">
+                    <h4>موقع العيادة 📍</h4>
+                    <p>الجيزة _ الهرم، 117 شارع زغلول متفرع من شارع الهرم بجوار سوق البطران وأمام مركز النيل الطبي، عمارة الأطباء، الدور الثاني.</p>
+                </div>
+            </div>
+            <div style="margin-top: 30px;">
+                <button onclick="navigateToPage('homePage')" class="btn-secondary">العودة للصفحة الرئيسية</button>
+            </div>
+        </section>
+    </div>
+
+    <!-- الفوتر -->
+    <footer>
+        <p>&copy; 2026 مركز لافا لطب الأسنان. جميع الحقوق محفوظة.</p>
+    </footer>
+
+    <!-- نظام الجافاسكريبت والتحكم الكامل -->
+    <script>
+        function navigateToPage(pageId) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function scrollToServices() {
+            document.getElementById('servicesSection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // تحويل ثيم الإضاءة (Dark / Light Mode)
+        const toggleSwitch = document.querySelector('.theme-switch input[type="checkbox"]');
+        const currentTheme = localStorage.getItem('theme');
+
+        if (currentTheme === 'dark') {
+            document.body.classList.add('dark-mode');
+            toggleSwitch.checked = true;
+        }
+
+        toggleSwitch.addEventListener('change', function(e) {
+            if (e.target.checked) {
+                document.body.classList.add('dark-mode');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                document.body.classList.remove('dark-mode');
+                localStorage.setItem('theme', 'light');
+            }
+        });
+    </script>
+</body>
+</html>
